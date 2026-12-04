@@ -355,6 +355,11 @@ function sync_args_from_cmd(args) {
       lt_config["tunnel_settings"]["autostart"] = true;
     }
 
+    if ("exclude_localhost_traffic" in args) {
+      lt_config["tunnel_settings"]["excludeLocalhostTraffic"] =
+        args["exclude_localhost_traffic"] == "true";
+    }
+
     if ("network" in args) {
       lt_config["run_settings"]["network"] = true
         ? args["network"] == "true"
