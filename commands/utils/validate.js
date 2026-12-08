@@ -453,6 +453,12 @@ module.exports = validate_config = function (lt_config, validation_configs) {
       }
     }
 
+    if ("excludeLocalhostTraffic" in lt_config["tunnel_settings"]) {
+      if (!(typeof lt_config["tunnel_settings"]["excludeLocalhostTraffic"] === "boolean")) {
+        reject("Error!! boolean value is expected in tunnel_settings.excludeLocalhostTraffic key");
+      }
+    }
+
     //validate that if npm_via_tunnel is set, tunnel must be set to true
     if (lt_config["run_settings"]["npm_via_tunnel"]==true)
     {
