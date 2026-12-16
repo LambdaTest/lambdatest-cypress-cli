@@ -117,6 +117,11 @@ const argv = require("yargs")
           describe: "Tunnel Auto Start",
           type: "string",
         })
+        .option("exclude_localhost_traffic", {
+          alias: "elt",
+          describe: "Exclude localhost traffic from the tunnel",
+          type: "string",
+        })
         .option("headless", {
           alias: "headless-mode",
           describe: "Run in headless mode",
